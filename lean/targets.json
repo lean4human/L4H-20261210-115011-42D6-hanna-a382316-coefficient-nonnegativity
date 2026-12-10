@@ -24,6 +24,30 @@
           "value": "猜想询问这个隐式方程能确定怎样的系数符号。方程含除以代换后的级数这一运算，猜想断言每个正次数的系数仍然非负。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree one is included and has coefficient one. Degree zero is fixed by normalization. The denominator after substitution has degree six coefficient one.",
+        "correspondence": {
+          "conclusion": "There exists a series satisfying the source predicate, and each series satisfying that predicate has nonnegative coefficients at all natural indices at least one.",
+          "correspondence": "The two normalizations and the Laurent equality occur together in the target predicate. Existence and the guarded universal inequality are both required by the frozen proposition.",
+          "definitions": "The terms are coefficients of an ordinary rational formal power series. Substitution occurs in that power series ring, and the quotient is read in the Laurent series field.",
+          "hypotheses": "The constant coefficient is zero and the linear coefficient is one. Substitution uses the second, third and sixth powers. The degree six coefficient makes the denominator nonzero.",
+          "reviewer": "site-review-GwJKx6mjfHhNvCyyO69b3Od-z0lhkV8lCHNAcwP2b5Y",
+          "scope": "This is the sole conjecture stated in the archived entry. FORMULA (2) is presented there as an identity. The archive follow-ups lack separate original questions in the entry.",
+          "source_statement": "OEIS A382316, archived as revision 11, gives the conjecture “Conjecture: there are no negative terms.” NAME, FORMULA (1) and OFFSET specify the generating function."
+        },
+        "dependencies": "The two frozen Mathlib imports supply Laurent series and power series substitution. The proof file cites the fixed Trureturing result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "Series coefficients are rational. Indices range over natural numbers at least one. The substituted series are embedded in the rational Laurent series field for division.",
+        "evidence": {
+          "audit_sha256": "a201159b74caae2d0362268e38e530456328359cbd99b2d8481a46b9e66ed703",
+          "owner_pull_request": 2,
+          "proposal_sha256": "0135dd40f7f819262d113b6f52b06bf2da1292caf6ea46e24cdcfe1e2b48713d"
+        },
+        "nonvacuity": "The first target conjunct exhibits a series satisfying the entire predicate, including the source equation.",
+        "preparer": "site-publication-04b9be8240676fd2427431731fd29cfd6321000e",
+        "reviewer": "site-review-GwJKx6mjfHhNvCyyO69b3Od-z0lhkV8lCHNAcwP2b5Y",
+        "source_sha256": "1e46b17207cdc5c0deac6b1b4ee22e04752f7034cf007034582ed5af72e9a413",
+        "target_digest": "2f388c51f8b1fbe8b29ad1bb2a8afdc791b5c24b920f15030a979beaa143285a"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "04b9be8240676fd2427431731fd29cfd6321000e",
         "sha256": "1e46b17207cdc5c0deac6b1b4ee22e04752f7034cf007034582ed5af72e9a413"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2f388c51f8b1fbe8b29ad1bb2a8afdc791b5c24b920f15030a979beaa143285a"
     }
   }
