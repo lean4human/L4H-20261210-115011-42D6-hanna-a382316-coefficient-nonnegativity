@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115011-42D6-hanna-a382316-coefficient-nonnegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the ordinary formal power series $A(x)=\\sum_{n\\ge 1} a(n)x^n\\in\\mathbb{Q}[[x]]$ with $A(0)=0$, $A'(0)=1$, and\n$$\nA(x)=A(x^2)+\\frac{A(x^2)^2A(x^3)}{A(x^6)}.\n$$\nShow that at least one such series exists and that every such series has $a(n)\\ge 0$ for every integer $n\\ge 1$.",
+          "title": "Hanna’s coefficient nonnegativity conjecture for OEIS A382316",
+          "value": "The conjecture asks what coefficient signs the implicit equation forces. It tests whether nonnegativity persists at every degree even though the equation uses division by a substituted series."
+        },
+        "zh": {
+          "statement": "考虑满足 $A(0)=0$、$A'(0)=1$ 及下式的普通形式幂级数 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Q}[[x]]$。\n$$\nA(x)=A(x^2)+\\frac{A(x^2)^2A(x^3)}{A(x^6)}.\n$$\n证明至少存在一个这样的级数，并且对每个这样的级数及每个整数 $n\\ge 1$，都有 $a(n)\\ge 0$。",
+          "title": "Hanna 的 OEIS A382316 系数非负猜想",
+          "value": "猜想询问这个隐式方程能确定怎样的系数符号。方程含除以代换后的级数这一运算，猜想断言每个正次数的系数仍然非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A382316, revision 11 as recorded in the archive. The sole COMMENTS (%C) line reads “Conjecture: there are no negative terms.” NAME (%N) and FORMULA (%F) (1) specify the equation and normalization. The first component of OFFSET (%O), 1, specifies the starting index.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A382316. TrureTuring’s D5.S1.Recurrence.Invariants.HannaA382316CoefficientPositivity.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves existence and coefficient nonnegativity for all normalized rational solutions.",
+        "revision": "4e899a440059b6a947b3949a83022fb8ec97c563",
+        "sha256": "696ecec5d1112983e8ed351787c916421b1b5767a8d57712812e40e7632d9c22"
+      },
+      "state": "preparing",
+      "target_digest": "3016ef954fef3a2b431db7d2c8f5cf26e0688815085f19dd4fdd960f12201ef7"
+    }
+  }
 }
