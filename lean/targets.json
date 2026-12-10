@@ -31,11 +31,11 @@
         "locator": "OEIS A382316, revision 11 as recorded in the archive. The sole COMMENTS (%C) line reads “Conjecture: there are no negative terms.” NAME (%N) and FORMULA (%F) (1) specify the equation and normalization. The first component of OFFSET (%O), 1, specifies the starting index.",
         "path": "README.md",
         "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A382316. TrureTuring’s D5.S1.Recurrence.Invariants.HannaA382316CoefficientPositivity.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves existence and coefficient nonnegativity for all normalized rational solutions.",
-        "revision": "4e899a440059b6a947b3949a83022fb8ec97c563",
-        "sha256": "696ecec5d1112983e8ed351787c916421b1b5767a8d57712812e40e7632d9c22"
+        "revision": "04b9be8240676fd2427431731fd29cfd6321000e",
+        "sha256": "1e46b17207cdc5c0deac6b1b4ee22e04752f7034cf007034582ed5af72e9a413"
       },
       "state": "preparing",
-      "target_digest": "3016ef954fef3a2b431db7d2c8f5cf26e0688815085f19dd4fdd960f12201ef7"
+      "target_digest": "2f388c51f8b1fbe8b29ad1bb2a8afdc791b5c24b920f15030a979beaa143285a"
     }
   }
 }
