@@ -24,6 +24,30 @@
           "value": "猜想询问这个隐式方程能确定怎样的系数符号。方程含除以代换后的级数这一运算，猜想断言每个正次数的系数仍然非负。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is fixed to zero, degree one is included with coefficient one, and the denominator’s degree-six coefficient is one. The sign comparison allows equality.",
+        "correspondence": {
+          "conclusion": "At least one admissible series exists. Every admissible series has nonnegative coefficients at each positive integer index.",
+          "correspondence": "The frozen predicate encodes NAME by two coefficient equalities and FORMULA (1) by a Laurent series equality. The target conjoins an existential witness with the guarded all-index coefficient bound.",
+          "definitions": "The degree-n coefficient of the ordinary rational formal series is a(n). Its formal derivative at zero equals the degree-one coefficient, and the quotient is taken after Laurent coercion.",
+          "hypotheses": "An admissible series has constant coefficient zero and degree-one coefficient one and satisfies the literal quotient identity. The sign comparison is over positive integer indices.",
+          "reviewer": "site-review-u3rEiVZbbGqMH3RiUsA6Tr1z3Y8-IjpPMviftUV4VTw",
+          "scope": "Existence and the sign assertion under FORMULA (1) define the target. Uniqueness, integrality, stronger bounds and FORMULA (2) have separate scopes.",
+          "source_statement": "OEIS A382316 COMMENTS states “Conjecture: there are no negative terms.” NAME and FORMULA (1) define the normalized generating series. OFFSET gives starting index one."
+        },
+        "dependencies": "The target imports Mathlib.RingTheory.LaurentSeries for the series operations. The formal statement requires neither a convergence radius nor finite table agreement.",
+        "domains": "PowerSeries ℚ models ordinary formal series. LaurentSeries ℚ hosts the quotient, and natural indices at least one model positive integers.",
+        "evidence": {
+          "audit_sha256": "863cc4a2648b516affe8a48329d1c1d95f3de9e5017ec6526f594543a87bc215",
+          "owner_pull_request": 1,
+          "proposal_sha256": "075435785fc2d3a9f73bd4b3b0fd92ef2d25afcce70e967903e6e7d4680ca622"
+        },
+        "nonvacuity": "Existence is an asserted conjunct. Under the linear normalization the Laurent denominator is a nonzero element.",
+        "preparer": "site-publication-4e899a440059b6a947b3949a83022fb8ec97c563",
+        "reviewer": "site-review-u3rEiVZbbGqMH3RiUsA6Tr1z3Y8-IjpPMviftUV4VTw",
+        "source_sha256": "696ecec5d1112983e8ed351787c916421b1b5767a8d57712812e40e7632d9c22",
+        "target_digest": "3016ef954fef3a2b431db7d2c8f5cf26e0688815085f19dd4fdd960f12201ef7"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "4e899a440059b6a947b3949a83022fb8ec97c563",
         "sha256": "696ecec5d1112983e8ed351787c916421b1b5767a8d57712812e40e7632d9c22"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3016ef954fef3a2b431db7d2c8f5cf26e0688815085f19dd4fdd960f12201ef7"
     }
   }
