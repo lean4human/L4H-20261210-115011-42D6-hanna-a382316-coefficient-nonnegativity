@@ -1,4 +1,5 @@
 import Mathlib.RingTheory.LaurentSeries
+import Mathlib.RingTheory.PowerSeries.Substitution
 
 open PowerSeries
 
