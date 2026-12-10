@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider the ordinary formal power series $A(x)=\\sum_{n\\ge 1} a(n)x^n\\in\\mathbb{Q}[[x]]$ with $A(0)=0$, $A'(0)=1$, and",
+      "id": "series-domain-and-normalization",
+      "lean_fragment": "def hannaA382316SourceSeries (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=A(x^2)+\\frac{A(x^2)^2A(x^3)}{A(x^6)}.\n$$",
+      "id": "source-functional-equation",
+      "lean_fragment": "    (A : LaurentSeries ℚ) =\n      (PowerSeries.subst (X ^ 2 : PowerSeries ℚ) A : LaurentSeries ℚ) +\n        (PowerSeries.subst (X ^ 2 : PowerSeries ℚ) A : LaurentSeries ℚ) ^ 2 *\n          (PowerSeries.subst (X ^ 3 : PowerSeries ℚ) A : LaurentSeries ℚ) /\n            (PowerSeries.subst (X ^ 6 : PowerSeries ℚ) A : LaurentSeries ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalization $A'(0)=1$ means $[x^1]A(x)=1$. Substitutions are formed in $\\mathbb{Q}[[x]]$, and the equation is read in the Laurent series field $\\mathbb{Q}((x))$. The denominator $A(x^6)$ has coefficient one at degree six, so it is nonzero. The setting is entirely formal.",
+      "id": "formal-division-and-coefficient-semantics",
+      "lean_fragment": "def hannaA382316SourceSeries (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    (A : LaurentSeries ℚ) =\n      (PowerSeries.subst (X ^ 2 : PowerSeries ℚ) A : LaurentSeries ℚ) +\n        (PowerSeries.subst (X ^ 2 : PowerSeries ℚ) A : LaurentSeries ℚ) ^ 2 *\n          (PowerSeries.subst (X ^ 3 : PowerSeries ℚ) A : LaurentSeries ℚ) /\n            (PowerSeries.subst (X ^ 6 : PowerSeries ℚ) A : LaurentSeries ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that at least one such series exists",
+      "id": "nonvacuous-existence",
+      "lean_fragment": "  (∃ A : PowerSeries ℚ, hannaA382316SourceSeries A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every such series has $a(n)\\ge 0$ for every integer $n\\ge 1$.",
+      "id": "universal-coefficient-nonnegativity",
+      "lean_fragment": "    ∀ A : PowerSeries ℚ, hannaA382316SourceSeries A →\n      ∀ n : ℕ, 1 ≤ n → 0 ≤ coeff n A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-04b9be8240676fd2427431731fd29cfd6321000e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes existence explicit and requires all coefficients at positive indices of each normalized rational solution of equation (1) to be nonnegative.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A382316. The entry author line dates it to 8 May 2025. The fixed Trureturing result proves both conjuncts.",
+      "motivation": "The implicit generating function combines three monomial substitutions with division. Hanna asks whether all its terms are nonnegative.",
+      "statement": "Consider the ordinary formal power series $A(x)=\\sum_{n\\ge 1} a(n)x^n\\in\\mathbb{Q}[[x]]$ with $A(0)=0$, $A'(0)=1$, and\n$$\nA(x)=A(x^2)+\\frac{A(x^2)^2A(x^3)}{A(x^6)}.\n$$\nShow that at least one such series exists and that every such series has $a(n)\\ge 0$ for every integer $n\\ge 1$.",
+      "title": "Hanna’s coefficient nonnegativity conjecture for OEIS A382316"
+    },
+    "zh": {
+      "contribution": "形式化命题显式要求至少存在一个满足方程 (1) 的归一化有理形式幂级数，并断言每个这样的解在所有正次数的系数均非负。",
+      "credit": "Paul D. Hanna 在 OEIS A382316 条目提出原始猜想，作者栏所载条目日期为 2025 年 5 月 8 日。Trureturing 的固定声明证明存在性及全称非负性。",
+      "motivation": "隐式生成级数方程结合了三种次数的单项式代换以及除法。Paul D. Hanna 猜想所得数列的各项均非负。",
+      "statement": "考虑满足 $A(0)=0$、$A'(0)=1$ 及下式的普通形式幂级数 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Q}[[x]]$。\n$$\nA(x)=A(x^2)+\\frac{A(x^2)^2A(x^3)}{A(x^6)}.\n$$\n证明至少存在一个这样的级数，并且对每个这样的级数及每个整数 $n\\ge 1$，都有 $a(n)\\ge 0$。",
+      "title": "Hanna 的 OEIS A382316 系数非负猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115011-42D6-hanna-a382316-coefficient-nonnegativity",
+  "review_scope": {
+    "boundary_cases": "Degree one is included and has coefficient one. Degree zero is fixed by normalization. The denominator after substitution has degree six coefficient one.",
+    "correspondence": {
+      "conclusion": "There exists a series satisfying the source predicate, and each series satisfying that predicate has nonnegative coefficients at all natural indices at least one.",
+      "correspondence": "The two normalizations and the Laurent equality occur together in the target predicate. Existence and the guarded universal inequality are both required by the frozen proposition.",
+      "definitions": "The terms are coefficients of an ordinary rational formal power series. Substitution occurs in that power series ring, and the quotient is read in the Laurent series field.",
+      "hypotheses": "The constant coefficient is zero and the linear coefficient is one. Substitution uses the second, third and sixth powers. The degree six coefficient makes the denominator nonzero.",
+      "reviewer": "site-review-GwJKx6mjfHhNvCyyO69b3Od-z0lhkV8lCHNAcwP2b5Y",
+      "scope": "This is the sole conjecture stated in the archived entry. FORMULA (2) is presented there as an identity. The archive follow-ups lack separate original questions in the entry.",
+      "source_statement": "OEIS A382316, archived as revision 11, gives the conjecture “Conjecture: there are no negative terms.” NAME, FORMULA (1) and OFFSET specify the generating function."
+    },
+    "dependencies": "The two frozen Mathlib imports supply Laurent series and power series substitution. The proof file cites the fixed Trureturing result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "domains": "Series coefficients are rational. Indices range over natural numbers at least one. The substituted series are embedded in the rational Laurent series field for division.",
+    "nonvacuity": "The first target conjunct exhibits a series satisfying the entire predicate, including the source equation.",
+    "preparer": "site-publication-04b9be8240676fd2427431731fd29cfd6321000e",
+    "reviewer": "site-review-GwJKx6mjfHhNvCyyO69b3Od-z0lhkV8lCHNAcwP2b5Y",
+    "source_sha256": "1e46b17207cdc5c0deac6b1b4ee22e04752f7034cf007034582ed5af72e9a413",
+    "target_digest": "2f388c51f8b1fbe8b29ad1bb2a8afdc791b5c24b920f15030a979beaa143285a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A382316, revision 11 as recorded in the archive. The sole COMMENTS (%C) line reads “Conjecture: there are no negative terms.” NAME (%N) and FORMULA (%F) (1) specify the equation and normalization. The first component of OFFSET (%O), 1, specifies the starting index.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A382316. TrureTuring’s D5.S1.Recurrence.Invariants.HannaA382316CoefficientPositivity.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves existence and coefficient nonnegativity for all normalized rational solutions.",
+    "revision": "04b9be8240676fd2427431731fd29cfd6321000e",
+    "sha256": "1e46b17207cdc5c0deac6b1b4ee22e04752f7034cf007034582ed5af72e9a413"
+  },
+  "source_digest": "1e46b17207cdc5c0deac6b1b4ee22e04752f7034cf007034582ed5af72e9a413",
+  "sources": {
+    "README.md": {
+      "sha256": "1e46b17207cdc5c0deac6b1b4ee22e04752f7034cf007034582ed5af72e9a413"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- The normalized generating series from OEIS A382316, with division in the Laurent field. -/\ndef hannaA382316SourceSeries (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    (A : LaurentSeries ℚ) =\n      (PowerSeries.subst (X ^ 2 : PowerSeries ℚ) A : LaurentSeries ℚ) +\n        (PowerSeries.subst (X ^ 2 : PowerSeries ℚ) A : LaurentSeries ℚ) ^ 2 *\n          (PowerSeries.subst (X ^ 3 : PowerSeries ℚ) A : LaurentSeries ℚ) /\n            (PowerSeries.subst (X ^ 6 : PowerSeries ℚ) A : LaurentSeries ℚ)\n\n/-- A normalized generating series exists, and each such series has nonnegative terms. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, hannaA382316SourceSeries A) ∧\n    ∀ A : PowerSeries ℚ, hannaA382316SourceSeries A →\n      ∀ n : ℕ, 1 ≤ n → 0 ≤ coeff n A\n",
+    "state": "preparing",
+    "target_digest": "2f388c51f8b1fbe8b29ad1bb2a8afdc791b5c24b920f15030a979beaa143285a"
+  },
+  "target_id": "proposition"
+}
