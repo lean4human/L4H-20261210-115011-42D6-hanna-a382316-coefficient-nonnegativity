@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The series type includes degree zero, which the source predicate fixes to zero. The sign claim starts at degree one.",
+      "clause": "series-domain",
+      "conclusion": "The rational coefficient compared with zero is exactly the coefficient written a(n) in the OEIS expansion.",
+      "definitions": "A is an ordinary formal generating series. Its coefficient of degree n is a(n), with values interpreted over the ordered field of rationals.",
+      "dependencies": "The imported Mathlib module supplies PowerSeries ℚ and the field and coercion used for the quotient.",
+      "hypotheses": "The expansion from degree one reflects zero constant term. The source predicate also requires the linear coefficient and the defining equation.",
+      "nonvacuity": "The domain alone is insufficient for a witness. The existential conjunct requires a rational series satisfying all source conditions.",
+      "quantifiers": "Both the existential witness and the universally quantified series have the same rational power series type.",
+      "scope_and_credit": "OEIS FORMULA introduces an ordinary generating series. The rational formal interpretation presents the sign claim and leaves all-index integrality as a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The absence of a degree-zero term in the expansion is exactly the zero constant normalization.",
+      "clause": "zero-constant",
+      "conclusion": "The equality constantCoeff A = 0 is part of the guard on the sign claim and of the witness specification.",
+      "definitions": "Formal evaluation at zero selects the constant coefficient. Lean writes this as constantCoeff A.",
+      "dependencies": "The constant coefficient is defined directly in Mathlib PowerSeries and requires no auxiliary sequence or finite computation.",
+      "hypotheses": "NAME explicitly imposes A(0)=0 together with the degree-one normalization and the functional equation.",
+      "nonvacuity": "The zero series satisfies this condition alone but fails the degree-one coefficient condition. The witness must meet the whole conjunction.",
+      "quantifiers": "The constant coefficient condition applies to each series in both the existential and universal parts.",
+      "scope_and_credit": "This is Hanna’s first normalization in OEIS NAME, expressed through the corresponding coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included in the sign conclusion. Subsequent coefficients may equal zero under the conjectured bound.",
+      "clause": "unit-linear-coefficient",
+      "conclusion": "The predicate encodes the derivative condition and fixes the coefficient at the first index in the sign conclusion to one.",
+      "definitions": "The constant term of the formal derivative is the original coefficient of degree one. Lean states this directly as coeff 1 A = 1.",
+      "dependencies": "The equality of the derivative value and coefficient follows from formal differentiation of monomials. The Lean declaration uses the coefficient directly.",
+      "hypotheses": "OEIS NAME imposes the value one. The OEIS displayed expansion likewise starts with x.",
+      "nonvacuity": "This normalization excludes the zero series and makes the degree-six coefficient of the substituted denominator equal to one.",
+      "quantifiers": "The degree-one normalization is required for every admissible series, including the existential witness.",
+      "scope_and_credit": "Hanna supplies the derivative normalization in OEIS NAME. Coefficient extraction is the formalization of that same condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three substituted arguments have positive degree. The normalized denominator has degree-six coefficient one.",
+      "clause": "source-equation",
+      "conclusion": "The right-hand side adds A(x²) to a quotient with numerator A(x²) squared times A(x³) and denominator A(x⁶).",
+      "definitions": "The arguments X squared, cubed and to the sixth are substituted into A. The square in the numerator applies to the series A(x²).",
+      "dependencies": "Mathlib provides the formal substitutions and Laurent field operations. The displayed OEIS FORMULA (2) is a separate identity.",
+      "hypotheses": "The two coefficient normalizations are conjoined with the equation from OEIS NAME and FORMULA (1).",
+      "nonvacuity": "The denominator is nonzero for every normalized solution. The separate existence conjunct requires a series realizing the equation.",
+      "quantifiers": "Each admissible A satisfies one formal series equality, which applies coefficientwise at all degrees.",
+      "scope_and_credit": "The equation is Hanna’s FORMULA (1), repeated in NAME. The upstream theorem retains this literal predicate in its statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator has zero constant term and is not a power series unit. Its degree-six coefficient gives a nonzero element of the Laurent field.",
+      "clause": "formal-quotient-domain",
+      "conclusion": "The displayed denominator corresponds to the Laurent coercion of the substituted power series in the Lean fragment.",
+      "definitions": "Substitutions are performed in the power series ring before coercion into the Laurent series field, which admits the given division.",
+      "dependencies": "Mathlib provides the embedding, substitution and Laurent division. These operations are purely formal.",
+      "hypotheses": "The degree-one coefficient of A reappears at degree six after substituting x to the sixth. Its value one implies that the denominator is nonzero.",
+      "nonvacuity": "The normalization excludes division by zero for every admissible series. The existential conjunct separately supplies an admissible series.",
+      "quantifiers": "The same Laurent quotient interpretation applies to every normalized rational solution.",
+      "scope_and_credit": "The Laurent setting explicates the quotient written by Hanna. The numerical evaluations in EXAMPLE are illustrative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero series fails normalization. Any matching finite prefix would still have to extend to a full normalized solution.",
+      "clause": "existence",
+      "conclusion": "The target explicitly asserts at least one series meeting the generating-series specification implicit in NAME and FORMULA (1).",
+      "definitions": "The phrase such series refers to the normalization in degrees zero and one together with the displayed equation.",
+      "dependencies": "The existential statement refers only to the frozen predicate. The fixed result supplies the witness with its source_exists helper.",
+      "hypotheses": "All source conditions must hold for the witness. Existence is required in the conclusion rather than assumed.",
+      "nonvacuity": "An existential conjunct is required alongside the guarded sign claim, which would be vacuous if no series satisfied the predicate.",
+      "quantifiers": "The first conjunct existentially quantifies a rational formal series satisfying the full source predicate.",
+      "scope_and_credit": "Hanna’s explicit conjecture concerns the coefficient signs. The existence conjunct makes precise the existence implicit in the source specification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source offset starts at one and that endpoint is included. Equality with zero is allowed and there is no upper index bound.",
+      "clause": "universal-nonnegativity",
+      "conclusion": "The target concludes 0 ≤ coeff n A, expressing that no coefficient at a positive index is negative.",
+      "definitions": "The coefficient of degree n in the OEIS expansion is a(n). Lean selects the same coefficient with coeff n A.",
+      "dependencies": "The predicate and rational order supply the formal statement. The proof citation is for an unbounded theorem independent of the finite OEIS table.",
+      "hypotheses": "The guard uses the same normalized equation as the existential conjunct. The only bound on n is the stated lower bound.",
+      "nonvacuity": "The adjacent existence conjunct supplies an admissible series. The universal statement applies to each admissible series individually.",
+      "quantifiers": "Lean quantifies over each admissible rational formal series and all natural indices at least one, representing exactly the positive integers.",
+      "scope_and_credit": "Hanna posed the sign conjecture. TrureTuring supplies existence and the full sign claim at the stated commit. Stronger bounds are separate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "075435785fc2d3a9f73bd4b3b0fd92ef2d25afcce70e967903e6e7d4680ca622",
+  "repository": "lean4human/L4H-20261210-115011-42D6-hanna-a382316-coefficient-nonnegativity",
+  "reviewer_operation": "site-review-u3rEiVZbbGqMH3RiUsA6Tr1z3Y8-IjpPMviftUV4VTw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sole conjectural sentence in OEIS A382316 is the COMMENTS line asserting that there are no negative terms. The NAME and FORMULA (1) supply the two normalizations and defining equation, while the FORMULA opening expansion and the first component of OFFSET fix the index convention. The audit covers the formal series domain, two normalizations, literal quotient and its field interpretation, the existence implicit in the source specification, and the sign claim for all normalized solutions and positive indices. FORMULA (2) is a separate asserted identity. The examples and linked table give finite data and leave the conjecture’s quantifiers unbounded.",
+  "source_digest": "696ecec5d1112983e8ed351787c916421b1b5767a8d57712812e40e7632d9c22",
+  "target_id": "proposition"
+}
