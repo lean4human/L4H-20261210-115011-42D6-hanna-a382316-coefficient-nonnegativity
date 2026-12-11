@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is fixed to zero, and degree one is fixed to one. The derivative at zero just reads the formal linear coefficient.",
+      "clause": "series-domain-and-normalization",
+      "conclusion": "The two equalities determine which series qualify. The universal sign assertion applies to each qualifying series.",
+      "definitions": "The ordinary generating function from FORMULA assigns a(n) to degree n. NAME sets the constant term to zero and the linear term to one.",
+      "dependencies": "The formal interpretation uses rational coefficients and the coefficient extraction operations from Mathlib.",
+      "hypotheses": "Lean uses PowerSeries over the rationals, constantCoeff A = 0 and coeff 1 A = 1. The remaining conjunct imposes the source equation.",
+      "nonvacuity": "Existence requires a series satisfying all parts of the predicate, so compatibility of the two coefficient equalities alone does not suffice.",
+      "quantifiers": "The predicate takes an arbitrary rational formal power series. It constrains the witness and guards the universal assertion.",
+      "scope_and_credit": "Both normalizations come from Hanna’s NAME field. The rational formal series interpretation makes the source quotient precise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient of degree six in the denominator is the coefficient of degree one in A, namely one, so the denominator is nonzero.",
+      "clause": "source-functional-equation",
+      "conclusion": "Lean puts the original A on the left and the specified sum on the right, keeping the same exponents, product and denominator.",
+      "definitions": "The second summand is the square of A at x squared times A at x cubed, all divided by A at x to the sixth.",
+      "dependencies": "PowerSeries.subst uses the second, third and sixth powers of X as inner series. The substitutions then coerce to LaurentSeries over the rationals.",
+      "hypotheses": "The equation is imposed on a series with the two coefficient normalizations, and each occurrence of A denotes that same series.",
+      "nonvacuity": "The existential witness must satisfy the full equation as well as the two coefficient conditions.",
+      "quantifiers": "The displayed identity is required of the witness and every series tested by the universal quantifier.",
+      "scope_and_credit": "The equation comes from Hanna’s NAME and FORMULA (1). FORMULA (2) appears as a separate asserted representation in the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree six of A at x to the sixth picks out exactly degree one of A even though the substituted series has constant term zero.",
+      "clause": "formal-division-and-coefficient-semantics",
+      "conclusion": "The degree six coefficient ensures the substituted denominator is nonzero, and Lean expresses the quotient in the Laurent field.",
+      "definitions": "The derivative at zero is extraction of the degree one coefficient. Laurent series over the rationals give the field for division.",
+      "dependencies": "The frozen target declares the LaurentSeries and PowerSeries.Substitution imports for the field and substitution operations.",
+      "hypotheses": "Each inner monomial has zero constant coefficient. The substitution is formed in the power series ring before coercion to Laurent series.",
+      "nonvacuity": "The denominator condition follows from the given normalization. The separate existence conjunct requires a member of the resulting solution class.",
+      "quantifiers": "The formal interpretation of normalization and division applies to all series that satisfy the source predicate.",
+      "scope_and_credit": "The formal division assumptions explain Hanna’s equation and allow rational coefficients without requiring a separate integrality claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness has zero constant coefficient and unit linear coefficient. A finite prefix of valid coefficients alone does not establish a witness.",
+      "clause": "nonvacuous-existence",
+      "conclusion": "At least one qualifying series exists. This makes explicit the existence implicit in the generating function specification.",
+      "definitions": "The existential witness must satisfy hannaA382316SourceSeries, which expands to both normalizations and the Laurent equality.",
+      "dependencies": "The witness relation is exactly the source predicate. The pinned result at line 266 supplies the first conjunct through source_exists.",
+      "hypotheses": "The existence assertion has no premise outside the target. The candidate witness must satisfy every part of the source predicate.",
+      "nonvacuity": "The existence conjunct ensures the full target cannot hold merely by vacuity of the guarded universal inequality.",
+      "quantifiers": "The first conjunct binds one rational series independently of the series bound in the universal conjunct.",
+      "scope_and_credit": "Hanna’s NAME and FORMULA (1) presuppose the generating series. The explicit existence conjunct records that presupposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first component of OFFSET puts degree one first and that coefficient is one. Degree zero is fixed separately in the normalization.",
+      "clause": "universal-coefficient-nonnegativity",
+      "conclusion": "The conclusion is weak nonnegativity at every positive degree. The solution file proves the positive direction wishpool_solution.",
+      "definitions": "The degree n coefficient coeff n A is the ordinary coefficient a(n). The displayed a(n) ≥ 0 is Lean’s 0 ≤ coeff n A.",
+      "dependencies": "The inequality uses ordered rational coefficients. The pinned result at lines 265–277 proves both target conjuncts after unfolding claim.",
+      "hypotheses": "The implication uses exactly the full source predicate and the lower bound one on n, with no upper bound.",
+      "nonvacuity": "The existential conjunct requires a qualifying series and thus ensures a nonempty class for the universal assertion.",
+      "quantifiers": "Lean quantifies over every rational source solution and every natural n with 1 ≤ n, which are the positive integer indices of the manuscript.",
+      "scope_and_credit": "Hanna’s sole COMMENTS sentence supplies the conjecture. Trureturing’s fixed result supplies the proof of the same signs and existence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0135dd40f7f819262d113b6f52b06bf2da1292caf6ea46e24cdcfe1e2b48713d",
+  "repository": "lean4human/L4H-20261210-115011-42D6-hanna-a382316-coefficient-nonnegativity",
+  "reviewer_operation": "site-review-GwJKx6mjfHhNvCyyO69b3Od-z0lhkV8lCHNAcwP2b5Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry identifies Paul D. Hanna in AUTHOR. NAME fixes both normalizations, FORMULA (1) fixes the defining equation, and the first component of OFFSET starts the ordinary coefficient sequence at one. The single COMMENTS sentence conjectures that no terms are negative. The frozen statement makes the implicitly specified series explicitly nonempty and asks about every positive index of every qualifying rational solution. The five exact anchors account for the domain, normalizations, full equation and its division, existence and guarded nonnegativity. FORMULA (2) appears as an asserted identity and the archive follow-ups have no independently posed counterpart in the entry.",
+  "source_digest": "1e46b17207cdc5c0deac6b1b4ee22e04752f7034cf007034582ed5af72e9a413",
+  "target_id": "proposition"
+}
